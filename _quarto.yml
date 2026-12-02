@@ -1,0 +1,34 @@
+project:
+  type: website
+  # Compiles every notes/<course>/main.tex to notes/pdf/<course>.pdf first.
+  pre-render: scripts/build_notes.py
+  render:
+    - "*.qmd"
+    - "essays/*/index.qmd"
+  resources:
+    - "notes/pdf/*.pdf"
+
+website:
+  title: "Andy"
+  site-url: "https://andyzhang.github.io"
+  repo-url: "https://github.com/memoryandmemory/andyzhang.github.io"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: "https://github.com/memoryandmemory/andyzhang.github.io"
+  page-footer:
+    left: "Essays written in Quarto; notes in LaTeX."
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    html-math-method: mathjax
+    footnotes-hover: true
+    smooth-scroll: true

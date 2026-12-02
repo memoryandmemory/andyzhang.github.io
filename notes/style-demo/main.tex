@@ -1,0 +1,99 @@
+\documentclass[11pt,DIV=11]{scrartcl}
+\usepackage{../coursenotes}
+
+\title{Style Demo}
+\subtitle{What a page of these notes looks like}
+\author{Andy}
+\date{Last updated \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  This file shows every environment in \texttt{coursenotes.sty}.
+  Delete it (and its link on the home page) once you have a real course in
+  \texttt{notes/}.
+\end{abstract}
+
+\tableofcontents
+
+\section{How these notes are organized}
+
+Each section starts with \emph{why} before \emph{what}: a paragraph of
+motivation, then definitions, then the main results, then examples that show
+where the hypotheses matter. Results are boxed; things to pause on are marked.
+
+\begin{definition}[Boxed in blue]
+  Definitions go in blue boxes.
+\end{definition}
+
+\begin{theorem}[Boxed in red]
+  Theorems, propositions, lemmas and corollaries go in red boxes.
+\end{theorem}
+
+\begin{question}
+  A \emph{Question} is something the reader should check before moving on.
+  It is usually a one-liner.
+\end{question}
+
+\begin{abuse}
+  An \emph{Abuse of Notation} box owns up to a shortcut the text is about to
+  take, so it never silently changes meaning.
+\end{abuse}
+
+Commutative diagrams use \texttt{tikz-cd}:
+\[
+  \begin{tikzcd}
+    \Omega \arrow[r, "X"] \arrow[dr, "f \circ X"'] & \RR \arrow[d, "f"] \\
+    & \RR
+  \end{tikzcd}
+\]
+
+\section{A sample section: Markov and Chebyshev}
+
+Suppose all we know about a random variable is its mean. How much can it be
+concentrated far from zero? If $X \ge 0$ has small mean, then $X$ cannot be
+large very often, since each large value contributes a lot to the average.
+Markov's inequality makes this precise.
+
+\begin{theorem}[Markov's inequality]\label{thm:markov}
+  Let $X \ge 0$ be a random variable and $a > 0$. Then
+  \[ \PP(X \ge a) \le \frac{\E[X]}{a}. \]
+\end{theorem}
+
+\begin{proof}
+  Pointwise, $a \one_{\{X \ge a\}} \le X$, because $X \ge 0$. Take expectations.
+\end{proof}
+
+\begin{question}
+  Where exactly did the proof use $X \ge 0$? Find a random variable taking
+  negative values for which the conclusion fails.
+\end{question}
+
+\begin{abuse}
+  We write $\PP(X \ge a)$ for $\PP(\{\omega \in \Omega : X(\omega) \ge a\})$.
+\end{abuse}
+
+\begin{example}[Chebyshev's inequality]\label{ex:chebyshev}
+  Apply \cref{thm:markov} to the nonnegative variable $(X - \mu)^2$, where
+  $\mu = \E[X]$, with threshold $a^2$:
+  \[ \PP\bigl(\abs{X - \mu} \ge a\bigr) \le \frac{\Var(X)}{a^2}. \]
+\end{example}
+
+\begin{remark}
+  \Cref{thm:markov} cannot be improved in general: if $X = a$ with
+  probability $p$ and $X = 0$ otherwise, then both sides equal $p$.
+\end{remark}
+
+\subsection*{Problems}
+
+\begin{problem}[\chili]
+  Show that $\PP(X \ge a) \le e^{-ta}\,\E\bigl[e^{tX}\bigr]$ for every $t > 0$.
+\end{problem}
+
+\begin{problem}[\chili\chili\ Cantelli]
+  Let $\E[X] = \mu$ and $\Var(X) = \sigma^2$. Show that for every $a > 0$,
+  \[ \PP(X - \mu \ge a) \le \frac{\sigma^2}{\sigma^2 + a^2}. \]
+\end{problem}
+
+\end{document}

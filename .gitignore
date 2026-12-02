@@ -1,0 +1,14 @@
+# Quarto output and cache
+/_site/
+/.quarto/
+*_files/
+
+# LaTeX build products (PDFs are rebuilt into notes/pdf/ on every render)
+notes/*/build/
+notes/pdf/
+
+# OS / editor clutter
+.DS_Store
+__pycache__/
+
+**/*.quarto_ipynb

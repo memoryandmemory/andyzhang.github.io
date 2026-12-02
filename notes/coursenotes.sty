@@ -1,0 +1,134 @@
+%% coursenotes.sty -- Napkin-flavored style for course notes.
+%% Boxed theorems, "Question" and "Abuse of Notation" boxes,
+%% chili-rated problems (Problem 2A, 2B, ...), shared math macros.
+%% Load from a course folder with \usepackage{../coursenotes}
+%% (the "package name" warning this prints is harmless).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{coursenotes}[2026/12/02 Napkin-flavored course notes]
+
+% ---------------------------------------------------------------- fonts
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{lmodern}                % scalable sans/mono (Latin Modern)
+\RequirePackage[sc]{mathpazo}           % Palatino text + math
+\linespread{1.05}
+\RequirePackage{microtype}
+
+% ---------------------------------------------------------------- colors
+\RequirePackage[dvipsnames,svgnames]{xcolor}
+\definecolor{NoteRed}{HTML}{B03A2E}
+\definecolor{NoteBlue}{HTML}{1F5F8B}
+\definecolor{NoteGreen}{HTML}{2E7D4F}
+\definecolor{NoteOrange}{HTML}{C76A10}
+\definecolor{NoteInk}{HTML}{222222}
+
+% ---------------------------------------------------------------- packages
+\RequirePackage{tikz}
+\usetikzlibrary{cd,arrows.meta,calc}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{thmtools}
+\RequirePackage[colorlinks=true,linkcolor=NoteBlue,citecolor=NoteGreen,
+  urlcolor=NoteRed,bookmarksnumbered=true]{hyperref}
+\RequirePackage[capitalize,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------- page style (KOMA)
+\RequirePackage[automark]{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{\headmark}
+\ohead{\pagemark}
+\setkomafont{pageheadfoot}{\normalfont\sffamily\small\color{gray}}
+\setkomafont{pagenumber}{\normalfont\sffamily\small\color{gray}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---------------------------------------------------------------- theorem styles
+% Styles for environments that get wrapped in a tcolorbox (no extra space).
+\declaretheoremstyle[
+  headfont=\sffamily\bfseries, notefont=\sffamily\bfseries,
+  notebraces={(}{)}, bodyfont=\normalfont,
+  spaceabove=0pt, spacebelow=0pt, postheadspace=0.6em
+]{nboxed}
+% Styles for unboxed environments.
+\declaretheoremstyle[
+  headfont=\sffamily\bfseries, notefont=\sffamily\bfseries,
+  notebraces={(}{)}, bodyfont=\normalfont,
+  spaceabove=8pt, spacebelow=8pt, postheadspace=0.6em
+]{nplain}
+
+% One shared counter per section: Theorem 2.3, Example 2.4, ...
+\declaretheorem[style=nboxed,name=Theorem,numberwithin=section]{theorem}
+\declaretheorem[style=nboxed,name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[style=nboxed,name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[style=nboxed,name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[style=nboxed,name=Definition,sibling=theorem]{definition}
+\declaretheorem[style=nboxed,name=Question,sibling=theorem]{question}
+\declaretheorem[style=nboxed,name=Abuse of Notation,sibling=theorem]{abuse}
+\declaretheorem[style=nplain,name=Example,sibling=theorem]{example}
+\declaretheorem[style=nplain,name=Remark,sibling=theorem]{remark}
+\declaretheorem[style=nplain,name=Exercise,sibling=theorem]{exercise}
+% End-of-section problems are lettered: Problem 2A, 2B, ...
+\declaretheorem[style=nplain,name=Problem,numberwithin=section]{problem}
+\renewcommand{\theproblem}{\thesection\Alph{problem}}
+
+% ---------------------------------------------------------------- boxes
+\tcbset{
+  nfilled/.style={enhanced, breakable, sharp corners, frame hidden,
+    borderline west={2.5pt}{0pt}{#1}, colback=#1!6,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=10pt, after skip=10pt},
+  nbar/.style={enhanced, breakable, sharp corners, frame hidden,
+    borderline west={1pt}{0pt}{#1}, colback=white,
+    left=8pt, right=0pt, top=2pt, bottom=2pt,
+    before skip=10pt, after skip=10pt},
+}
+\tcolorboxenvironment{theorem}{nfilled=NoteRed}
+\tcolorboxenvironment{proposition}{nfilled=NoteRed}
+\tcolorboxenvironment{lemma}{nfilled=NoteRed}
+\tcolorboxenvironment{corollary}{nfilled=NoteRed}
+\tcolorboxenvironment{definition}{nfilled=NoteBlue}
+\tcolorboxenvironment{question}{nbar=NoteGreen}
+\tcolorboxenvironment{abuse}{nbar=NoteOrange}
+
+% ---------------------------------------------------------------- difficulty peppers
+% Use as \begin{problem}[\chili\chili] ... \end{problem}
+% The pepper is drawn once into a box, so it is safe inside optional arguments.
+\newsavebox{\chilibox}
+\AtBeginDocument{%
+  \sbox{\chilibox}{%
+    \tikz[baseline=-0.6ex, scale=0.19]{%
+      \fill[NoteRed] (0,0.35) .. controls (0.9,0.6) and (1.8,0.25) .. (2.3,-0.65)
+        .. controls (1.6,-0.15) and (0.8,-0.35) .. (0,-0.3)
+        .. controls (-0.18,-0.1) and (-0.18,0.2) .. (0,0.35) -- cycle;
+      \draw[NoteGreen, line width=0.7pt, line cap=round]
+        (-0.05,0.05) .. controls (-0.45,0.15) and (-0.55,0.55) .. (-0.35,0.9);
+    }}}
+\DeclareRobustCommand{\chili}{\usebox{\chilibox}\kern0.08em}
+
+% ---------------------------------------------------------------- macros
+% Keep these in sync with /_macros.qmd so essays and notes share notation.
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+
+\endinput

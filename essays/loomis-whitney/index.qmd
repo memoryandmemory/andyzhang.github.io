@@ -1,0 +1,75 @@
+---
+title: "Shadows and Volume"
+subtitle: "A picture-first introduction to the Loomis–Whitney inequality"
+author: "Andy"
+date: 2026-12-02
+draft: true                 # remove this line when the essay is ready to publish
+reference-location: margin  # footnotes appear as sidenotes in the margin
+---
+
+{{< include /_macros.qmd >}}
+
+<!--
+SKELETON. Every italic line starting with TODO is a placeholder for your own
+writing. (Avoid square brackets around text that contains @eq-... references:
+Pandoc reads [... @ref] as a citation.)
+Plan for a Colah-style essay:
+  1. Hook: a question a curious non-specialist would actually ask.
+  2. The picture (Figure 1) before any formula.
+  3. The statement, read off the picture.
+  4. Sharp cases: when is it an equality, and how far off is it for a ball?
+  5. Why it's true: a proof sketch, folded away for readers who want it.
+  6. Where it leads: Brascamp–Lieb.
+Draw the figures first, then write the text that explains them.
+-->
+
+*TODO (hook): hold a solid object up to a light three times, once along each
+axis. You see three shadows. How much can the shadows tell you about the
+object's volume?*
+
+![A solid $K$ and its three shadows on the coordinate planes.](shadows.svg){#fig-shadows fig-align="center" width="75%"}
+
+## Reading the inequality off the picture
+
+*TODO: explain what each shadow is before writing any symbols.*
+
+The Loomis–Whitney inequality says that, for any reasonable solid
+$K \subset \RR^3$,
+
+$$
+\vol(K)^2 \;\le\; \abs{\pi_{xy}(K)}\,\abs{\pi_{yz}(K)}\,\abs{\pi_{xz}(K)},
+$$ {#eq-lw}
+
+where $\pi_{xy}$ projects onto the $xy$-plane and $\abs{\cdot}$ is area.[^units]
+
+[^units]: A quick sanity check: both sides of @eq-lw have units of
+    length$^6$, so the inequality is scale invariant.
+
+## When is it sharp?
+
+*TODO (boxes): try a $1 \times 2 \times 3$ box and compute both sides of @eq-lw.*
+
+*TODO (balls): for a ball of radius $r$, both sides scale like $r^6$, and the
+ratio is $\frac{16}{9\pi} \approx 0.566$. Show the computation.*
+
+<!-- Before writing "equality holds exactly for boxes", check the precise
+     equality case in a reference. -->
+
+## Why it's true
+
+::: {.callout-note collapse="true" appearance="minimal"}
+## Proof sketch (click to expand)
+
+*TODO: your sketch here.*
+:::
+
+## Where this goes next
+
+*TODO: Loomis–Whitney is one case of the Brascamp–Lieb inequality:*
+
+$$
+\int_{\RR^n} \prod_{j=1}^m f_j(B_j x)^{p_j}\,\dd x
+\;\le\; \mathrm{BL}(\mathbf{B},\mathbf{p}) \prod_{j=1}^m \left(\int_{\RR^{n_j}} f_j\right)^{p_j}.
+$$
+
+*TODO: explain which choice of $B_j$ and $p_j$ recovers @eq-lw.*

@@ -1,0 +1,24 @@
+---
+title: ""
+page-layout: article
+---
+
+::: {.home-intro}
+This is the homepage of Andy Zhang. I am a Junior studying Mathematics, Physics, and Computer Science at Macalester College. Occasionally, I share some work and writings here as my clumsy attempt to formalize my thoughts on what I am learning **essays** and what I am seeing **course notes**.
+
+:::
+
+## Essays
+
+- [Shadows and Volume: the Loomis–Whitney inequality](essays/loomis-whitney/index.qmd) *(draft)*
+
+## Course notes
+
+Rewritten in my own words after each topic, in the style of Evan Chen's
+*Napkin*. Expect rough edges; corrections are welcome.
+
+<!-- One line per course. Group under headings once you have several, e.g.
+     "### Analysis", "### Probability", "### Algebra". -->
+
+- **Style demo**: what these notes look like.
+  [PDF](notes/pdf/style-demo.pdf) · [LaTeX source]({{< var repo >}}/notes/style-demo/main.tex)
