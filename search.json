@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Andy",
+    "section": "",
+    "text": "This is the homepage of Andy Zhang. I am a Junior studying Mathematics, Physics, and Computer Science at Macalester College. Occasionally, I share some work and writings here as my clumsy attempt to formalize my thoughts on what I am learning essays and what I am seeing course notes."
+  },
+  {
+    "objectID": "index.html#essays",
+    "href": "index.html#essays",
+    "title": "Andy",
+    "section": "Essays",
+    "text": "Essays\n\nShadows and Volume: the Loomis–Whitney inequality (draft)"
+  },
+  {
+    "objectID": "index.html#course-notes",
+    "href": "index.html#course-notes",
+    "title": "Andy",
+    "section": "Course notes",
+    "text": "Course notes\nRewritten in my own words after each topic, in the style of Evan Chen’s Napkin. Expect rough edges; corrections are welcome.\n\n\nStyle demo: what these notes look like. PDF · LaTeX source"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This is the homepage of Andy Zhang. I am a Junior studying Mathematics, Physics, and Computer Science at Macalester College. Occasionally, I share some work and writings here as my clumsy attempt to formalize my thoughts on what I am learning and what I am seeing.\nContact: azhang1@macalester.edu"
+  }
+]
